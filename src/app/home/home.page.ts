@@ -28,7 +28,7 @@ export class HomePage {
    * Konstruktor für *Dependency Injection*.
    */
   constructor( private toastController: ToastController,
-               private platform: Platform ) {}
+               private platform       : Platform         ) {}
 
 
   /**
@@ -39,7 +39,7 @@ export class HomePage {
    */
   public async onButtonGeklickt( minutenStr: string ) {
 
-    let minuten: number = parseInt(minutenStr);
+    let minuten: number = parseInt( minutenStr );
 
     if ( this.istPlatformOkay() == false ) {
 
@@ -75,14 +75,18 @@ export class HomePage {
 
     //this.zeigeToast(`platformsArray: ${platformsArray}`);
 
-    if ( platformsArray.includes("android") ) {
+    if ( platformsArray.includes( "android" ) ) {
 
       return true;
 
     } else {
 
       console.log( `Betriebssysteme: ${platformsArray}` );
-      this.zeigeToast( "Auf dem aktuellen Betriebssystem werden keine lokalen Notifikationen unterstützt." );
+
+      this.zeigeToast(
+        "Auf dem aktuellen Betriebssystem werden keine lokalen Notifikationen unterstützt."
+      );
+
       return false;
     }
   }
@@ -96,19 +100,21 @@ export class HomePage {
    */
   private async timerEinplanen( minuten: number ) {
 
-    const id = Math.floor( (Math.random() * 100) + 1 );
+    const id = Math.floor( ( Math.random() * 100 ) + 1 );
 
     const nowMillis = Date.now();
-    const atMillis  = nowMillis + minuten*this.MILLISECONDS_PRO_MINUTE;
+    const atMillis  = nowMillis + minuten * this.MILLISECONDS_PRO_MINUTE;
     const atDate    = new Date( atMillis );
 
     await LocalNotifications.schedule({ notifications:
       [{
-          id: id,
-          title: "Küchen-Timer",
-          body: `Die ${minuten} Minuten sind um.`,
-          schedule: { at: atDate,
-                      allowWhileIdle: true }
+          id      : id,
+          title   : "Küchen-Timer",
+          body    : `Die ${minuten} Minuten sind um.`,
+          schedule: {
+                      at: atDate,
+                      allowWhileIdle: true
+                    }
        }]
      });
 
@@ -134,17 +140,22 @@ export class HomePage {
    */
   private pruefeBerechtigung(): Promise<boolean> {
 
-    return LocalNotifications.checkPermissions().then( (res) => {
+    return LocalNotifications.checkPermissions().then( ( res ) => {
 
       if ( res && res.display && res.display === "denied" ) {
 
-        console.log( "Berechtigung für lokale Notifikationen wurde verweigert, versuche Berechtigung zu erfragen." );
+        console.log(
+          "Berechtigung für lokale Notifikationen wurde verweigert, versuche Berechtigung zu erfragen."
+        );
 
-        LocalNotifications.requestPermissions().then( (res) => {
+        LocalNotifications.requestPermissions().then( ( res ) => {
 
           if ( res && res.display && res.display === "denied" ) {
 
-            this.zeigeToast( "Es können keine Timer erzeugt werden, weil die Berechtigung verweigert wurde." );
+            this.zeigeToast(
+              "Es können keine Timer erzeugt werden, weil die Berechtigung verweigert wurde."
+            );
+
             return false;
 
           } else {
@@ -172,10 +183,11 @@ export class HomePage {
    */
   private async zeigeToast( nachricht: string ) {
 
-    const toast = await this.toastController.create({
-      message : nachricht,
-      duration: 2000  // 2000 ms = 2 seconds
-    });
+    const toast =
+          await this.toastController.create({
+                                              message : nachricht,
+                                              duration: 2000  // 2000 ms = 2 seconds
+                                            });
 
     await toast.present();
   }
