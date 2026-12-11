@@ -38,6 +38,13 @@
             "scripts": []
           },
           "configurations": {
+            "github-pages": {
+              "baseHref": "https://mdecker-mobilecomputing.github.io/Ionic_KitchenTimer/",
+              "outputPath": {
+                "base": "docs",
+                "browser": ""
+              }
+            },
             "production": {
               "budgets": [
                 {
