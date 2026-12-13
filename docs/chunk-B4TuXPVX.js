@@ -1,0 +1,3 @@
+import{t as n$1}from"./chunk-BRT7axhp.js";var n;(function(e){e.Unimplemented=`UNIMPLEMENTED`,e.Unavailable=`UNAVAILABLE`})(n||(n={}));var o;(function(e){e.Body=`body`,e.Ionic=`ionic`,e.Native=`native`,e.None=`none`})(o||(o={}));var a={getEngine(){let e=n$1();if(e?.isPluginAvailable(`Keyboard`))return e.Plugins.Keyboard},getResizeMode(){let e=this.getEngine();return e?.getResizeMode?e.getResizeMode().catch(i=>{if(i.code!==n.Unimplemented)throw i}):Promise.resolve(void 0)}};export{o as n,a as t};
+//# debugId=bbaea550-cad7-553e-9b52-6466b231368a
+//# sourceMappingURL=chunk-B4TuXPVX.js.map

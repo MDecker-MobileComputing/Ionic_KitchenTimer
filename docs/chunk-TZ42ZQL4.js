@@ -1,0 +1,3 @@
+import{b as a,c as i}from"./chunk-VDGYAHP6.js";import{b as n}from"./chunk-SBVHRACW.js";import{e as r,f as s}from"./chunk-7UDF6RNQ.js";import"./chunk-ZD3ZHVBW.js";import"./chunk-X4KRS7JS.js";var w=()=>{let e=window;e.addEventListener("statusTap",(()=>{r((()=>{let o=document.elementFromPoint(e.innerWidth/2,e.innerHeight/2);if(!o)return;let t=a(o);t&&new Promise((m=>n(t,m))).then((()=>{s((async()=>{t.style.setProperty("--overflow","hidden"),await i(t,300),t.style.removeProperty("--overflow")}))}))}))}))};export{w as startStatusTap};
+//# debugId=da0b8871-c618-5224-ab31-4434670ccec0
+//# sourceMappingURL=chunk-TZ42ZQL4.js.map

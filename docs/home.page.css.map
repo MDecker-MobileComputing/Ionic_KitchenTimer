@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/home/home.page.scss"],
+  "sourcesContent": ["#container {\r\n  text-align: center;\r\n\r\n  position: absolute;\r\n  left: 0;\r\n  right: 0;\r\n  top: 50%;\r\n  transform: translateY(-50%);\r\n}\r\n\r\n#container strong {\r\n  font-size: 20px;\r\n  line-height: 26px;\r\n}\r\n\r\n#container p {\r\n  font-size: 16px;\r\n  line-height: 22px;\r\n\r\n  color: #8c8c8c;\r\n\r\n  margin: 0;\r\n}\r\n\r\n#container a {\r\n  text-decoration: none;\r\n}"],
+  "mappings": "AAAA,CAAA,UACE,WAAA,OAEA,SAAA,SACA,KAAA,EACA,MAAA,EACA,IAAA,IACA,UAAA,WAAA,MAGF,CAVA,UAUA,OACE,UAAA,KACA,YAAA,KAGF,CAfA,UAeA,EACE,UAAA,KACA,YAAA,KAEA,MAAA,QAnBF,OAqBE,EAGF,CAxBA,UAwBA,EACE,gBAAA",
+  "names": []
+}
